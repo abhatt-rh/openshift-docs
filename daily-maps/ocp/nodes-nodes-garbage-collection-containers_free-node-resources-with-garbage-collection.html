@@ -1897,7 +1897,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p>The following table lists the eviction thresholds:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 1098. Variables for configuring container garbage collection</caption>
+<caption class="title">Table 1101. Variables for configuring container garbage collection</caption>
 <colgroup>
 <col style="width: 33.3333%;">
 <col style="width: 33.3333%;">
@@ -2007,7 +2007,7 @@ collection attempts to free. Default is <strong>80</strong>.</p>
 a custom resource.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 1099. Variables for configuring image garbage collection</caption>
+<caption class="title">Table 1102. Variables for configuring image garbage collection</caption>
 <colgroup>
 <col style="width: 25%;">
 <col style="width: 75%;">
@@ -2258,7 +2258,7 @@ spec:
 <dd>
 <p>Specifies the percent of disk usage, expressed as an integer, that triggers image garbage collection. This value must be greater than the <code>imageGCLowThresholdPercent</code> value.</p>
 </dd>
-<dt class="hdlist1"><code>spec.kubeletConfig.imageGCHighThresholdPercent</code></dt>
+<dt class="hdlist1"><code>spec.kubeletConfig.imageGCLowThresholdPercent</code></dt>
 <dd>
 <p>Specifies the percent of disk usage, expressed as an integer, to which image garbage collection attempts to free. This value must be less than the <code>imageGCHighThresholdPercent</code> value.</p>
 </dd>
@@ -3782,7 +3782,7 @@ vpa-updater-default-db8b58df-2nkvf                  1/1     Running   0         
 <div class="sect4">
 <h5 id="nodes-cluster-resource-override-move-infra_move-workloads-to-infrastructure-nodes">Move the Cluster Resource Override Operator pods</h5>
 <div class="paragraph _abstract">
-<p>By default, the Cluster Resource Override Operator installation process creates an Operator pod and two Cluster Resource Override pods on nodes in the <code>clusterresourceoverride-operator</code> namespace. You can move these pods to other nodes, such as infrastructure nodes, as needed.</p>
+<p>By default, the Cluster Resource Override Operator installation process creates an Operator pod and two Cluster Resource Override pods on nodes in the <code>openshift-cluster-resource-override</code> namespace. You can move these pods to other nodes, such as infrastructure nodes, as needed.</p>
 </div>
 <div class="paragraph">
 <p>You can create and use infrastructure nodes to host only infrastructure components, such as the default router, the integrated container image registry, and the components for cluster metrics and monitoring. These infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information about infrastructure nodes, see "Creating infrastructure machine sets".</p>
@@ -3826,7 +3826,7 @@ ip-10-0-67-453.us-west-2.compute.internal   Ready    infra                  55m 
 <p>Edit the CR:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc edit -n clusterresourceoverride-operator subscriptions.operators.coreos.com clusterresourceoverride</code></pre>
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc edit -n openshift-cluster-resource-override subscriptions.operators.coreos.com clusterresourceoverride</code></pre>
 </div>
 </div>
 </li>
@@ -3838,7 +3838,7 @@ ip-10-0-67-453.us-west-2.compute.internal   Ready    infra                  55m 
 kind: Subscription
 metadata:
   name: clusterresourceoverride
-  namespace: clusterresourceoverride-operator
+  namespace: openshift-cluster-resource-override
 # ...
 spec:
   config:
@@ -3876,7 +3876,7 @@ spec:
 kind: Subscription
 metadata:
   name: clusterresourceoverride
-  namespace: clusterresourceoverride-operator
+  namespace: openshift-cluster-resource-override
 # ...
 spec:
   config:
@@ -3912,7 +3912,7 @@ spec:
 <p>Edit the CR:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc edit ClusterResourceOverride cluster -n clusterresourceoverride-operator</code></pre>
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc edit ClusterResourceOverride cluster -n openshift-cluster-resource-override</code></pre>
 </div>
 </div>
 </li>
@@ -4015,7 +4015,7 @@ spec:
 <p>You can verify that the pods have moved by using the following command:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc get pods -n clusterresourceoverride-operator -o wide</code></pre>
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc get pods -n openshift-cluster-resource-override -o wide</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -4048,7 +4048,7 @@ clusterresourceoverride-operator-6b8b8b656b-lvr62   1/1     Running   0         
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-05 21:35:17 +0000
+Last updated 2026-11-30 21:06:44 +0000
 </div>
 </div>
 <style>

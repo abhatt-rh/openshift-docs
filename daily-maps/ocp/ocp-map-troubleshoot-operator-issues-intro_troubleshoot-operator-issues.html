@@ -2016,7 +2016,9 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </li>
 <li>
-<p>When the MCO detects changes to the <code>/etc/containers/registries.conf</code> file, such as editing an <code>ImageDigestMirrorSet</code>, <code>ImageTagMirrorSet</code>, or <code>ImageContentSourcePolicy</code> object, it drains the corresponding nodes, applies the changes, and uncordons the nodes. The node drain does not happen for the following changes:</p>
+<p>When the MCO detects changes to the <code>/etc/containers/registries.conf</code> file, such as editing or deleting an <code>ImageDigestMirrorSet</code>, <code>ImageTagMirrorSet</code>, or <code>ImageContentSourcePolicy</code> object, it drains the corresponding nodes, applies the changes, and uncordons the nodes. The node drain does not happen for the following changes:</p>
+<div class="openblock">
+<div class="content">
 <div class="ulist">
 <ul>
 <li>
@@ -2029,6 +2031,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p>The addition of items to the <code>unqualified-search-registries</code> list.</p>
 </li>
 </ul>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>You can create a node disruption policy to prevent the MCO from draining and rebooting nodes upon the modification of these objects. For more information, see "Using node disruption policies to minimize disruption from machine config changes".</p>
 </div>
 </li>
 </ul>
@@ -2814,7 +2821,7 @@ configmap/1de9443b6324e629ddf31fed0a853a121275806170e34c926d69e53a7fcbccb   3   
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-05 21:35:17 +0000
+Last updated 2026-11-30 21:06:44 +0000
 </div>
 </div>
 <style>

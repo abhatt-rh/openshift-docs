@@ -1873,7 +1873,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </ul>
 </div>
 </div>
-<aside id="navmap-right-toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-4"><a href="#nodes-cluster-overcommit-resource-requests_control-the-level-of-overcommitted-pods">Resource requests and overcommitment</a></li><li class="level-4"><a href="#nodes-cluster-resource-override_control-the-level-of-overcommitted-pods">Cluster-level overcommit using the Cluster Resource Override Operator</a></li><li class="level-5"><a href="#nodes-cluster-resource-override-deploy-console_control-the-level-of-overcommitted-pods">Install the Cluster Resource Override Operator using the web console</a></li><li class="level-5"><a href="#nodes-cluster-resource-override-deploy-cli_control-the-level-of-overcommitted-pods">Install the Cluster Resource Override Operator using the CLI</a></li><li class="level-5"><a href="#nodes-cluster-resource-configure_control-the-level-of-overcommitted-pods">Configure cluster-level overcommit</a></li><li class="level-5"><a href="#nodes-cluster-resource-override-move-infra_nodes-cluster-overcommit">Move the Cluster Resource Override Operator pods</a></li><li class="level-4"><a href="#nodes-cluster-node-overcommit_control-the-level-of-overcommitted-pods">Node-level overcommit</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-reserving-memory_control-the-level-of-overcommitted-pods">Understanding container CPU and memory requests</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-qos-about_control-the-level-of-overcommitted-pods">Understanding overcommitment and quality of service classes</a></li><li class="level-6"><a href="#qos-about-reserve_control-the-level-of-overcommitted-pods">Understanding how to reserve memory across quality of service tiers</a></li><li class="level-5"><a href="#nodes-qos-about-swap_control-the-level-of-overcommitted-pods">Understanding swap memory and QoS</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-configure-nodes_control-the-level-of-overcommitted-pods">Understanding nodes overcommitment</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-node-enforcing_control-the-level-of-overcommitted-pods">Disable or enforce CPU limits using CPU CFS quotas</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-node-resources_control-the-level-of-overcommitted-pods">Reserving resources for system processes</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-node-disable_control-the-level-of-overcommitted-pods">Disable overcommitment for a node</a></li><li class="level-4"><a href="#nodes-cluster-project-overcommit_control-the-level-of-overcommitted-pods">Project-level limits</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-project-disable_control-the-level-of-overcommitted-pods">Disable overcommitment for a project</a></li></ul></aside>
+<aside id="navmap-right-toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-4"><a href="#nodes-cluster-overcommit-resource-requests_control-the-level-of-overcommitted-pods">Resource requests and overcommitment</a></li><li class="level-4"><a href="#nodes-cluster-resource-override_control-the-level-of-overcommitted-pods">Cluster-level overcommit using the Cluster Resource Override Operator</a></li><li class="level-5"><a href="#nodes-cluster-resource-override-deploy-console_control-the-level-of-overcommitted-pods">Install the Cluster Resource Override Operator using the web console</a></li><li class="level-5"><a href="#nodes-cluster-resource-override-deploy-cli_control-the-level-of-overcommitted-pods">Install the Cluster Resource Override Operator using the CLI</a></li><li class="level-5"><a href="#nodes-cluster-resource-configure_control-the-level-of-overcommitted-pods">Configure cluster-level overcommit</a></li><li class="level-5"><a href="#nodes-cluster-resource-override-profiles_control-the-level-of-overcommitted-pods">Namespace-level resource overrides</a></li><li class="level-6"><a href="#nodes-cluster-resource-override-profiles-creating_control-the-level-of-overcommitted-pods">Create a namespace-level resource override</a></li><li class="level-5"><a href="#nodes-cluster-resource-override-move-infra_nodes-cluster-overcommit">Move the Cluster Resource Override Operator pods</a></li><li class="level-4"><a href="#nodes-cluster-node-overcommit_control-the-level-of-overcommitted-pods">Node-level overcommit</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-reserving-memory_control-the-level-of-overcommitted-pods">Understanding container CPU and memory requests</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-qos-about_control-the-level-of-overcommitted-pods">Understanding overcommitment and quality of service classes</a></li><li class="level-6"><a href="#qos-about-reserve_control-the-level-of-overcommitted-pods">Understanding how to reserve memory across quality of service tiers</a></li><li class="level-5"><a href="#nodes-qos-about-swap_control-the-level-of-overcommitted-pods">Understanding swap memory and QoS</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-configure-nodes_control-the-level-of-overcommitted-pods">Understanding nodes overcommitment</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-node-enforcing_control-the-level-of-overcommitted-pods">Disable or enforce CPU limits using CPU CFS quotas</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-node-resources_control-the-level-of-overcommitted-pods">Reserving resources for system processes</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-node-disable_control-the-level-of-overcommitted-pods">Disable overcommitment for a node</a></li><li class="level-4"><a href="#nodes-cluster-project-overcommit_control-the-level-of-overcommitted-pods">Project-level limits</a></li><li class="level-5"><a href="#nodes-cluster-overcommit-project-disable_control-the-level-of-overcommitted-pods">Disable overcommitment for a project</a></li></ul></aside>
 <div id="content">
 <div class="sect2">
 <h3 id="nodes-cluster-overcommit-about_control-the-level-of-overcommitted-pods">Understanding overcommitment</h3>
@@ -1941,6 +1941,7 @@ spec:
       memoryRequestToLimitPercent: 50
       cpuRequestToLimitPercent: 25
       limitCPUToMemoryPercent: 200
+      cpuRequestToRequestPercent: 50
 # ...</code></pre>
 </div>
 </div>
@@ -1967,6 +1968,10 @@ spec:
 <dd>
 <p>If a container memory limit has been specified or defaulted, the CPU limit is overridden to a percentage of the memory limit, if specified. Scaling 1Gi of RAM at 100 percent is equal to 1 CPU core. This is processed before overriding the CPU request (if configured). The default is 200.</p>
 </dd>
+<dt class="hdlist1"><code>spec.podResourceOverride.spec.cpuRequestToRequestPercent</code></dt>
+<dd>
+<p>If a container CPU request has been specified or defaulted, the CPU request is overridden to this percentage of that submitted request, from 1 to 100. The webhook applies this parameter after the other override parameters. The percentage comes from the CPU request in the submitted pod, before those parameters change it. You can use this parameter when the container has no CPU limit. This parameter is optional.</p>
+</dd>
 </dl>
 </div>
 </div>
@@ -1979,11 +1984,14 @@ spec:
 </td>
 <td class="content">
 <div class="paragraph">
-<p>The Cluster Resource Override Operator overrides have no effect if limits have not been set on containers. Create a <code>LimitRange</code> object with default limits per individual project or configure limits in <code>Pod</code> specs for the overrides to apply.</p>
+<p>The <code>memoryRequestToLimitPercent</code>, <code>cpuRequestToLimitPercent</code>, and <code>limitCPUToMemoryPercent</code> parameters have no effect unless the container has a limit, or a <code>LimitRange</code> object defaults one. The <code>cpuRequestToRequestPercent</code> parameter applies when the container has a CPU request, or a <code>LimitRange</code> object defaults one. That parameter does not require a CPU limit.</p>
 </div>
 </td>
 </tr>
 </table>
+</div>
+<div class="paragraph">
+<p>Set limits and requests in the pod spec or in a <code>LimitRange</code> object for each namespace for these overrides to apply.</p>
 </div>
 <div class="paragraph">
 <p>When configured, you can enable overrides on a per-project basis by applying the following label to the <code>Namespace</code> object for each project where you want the overrides to apply. For example, you can configure override so that infrastructure components are not subject to the overrides.</p>
@@ -2003,10 +2011,13 @@ metadata:
 </div>
 </div>
 <div class="paragraph">
+<p>A pod in a namespace with this label uses the ratios from the <code>ClusterResourceOverride</code> object unless a <code>ResourceOverride</code> object in that namespace matches the pod. If a pod in a project with this label matches a <code>ResourceOverride</code> object in that namespace, the webhook applies the ratios in the <code>ResourceOverride</code> object. For more information, see "Namespace-level resource overrides" in this section.</p>
+</div>
+<div class="paragraph">
 <p>The Operator watches for the <code>ClusterResourceOverride</code> CR and ensures that the <code>ClusterResourceOverride</code> admission webhook is installed into the same namespace as the operator.</p>
 </div>
 <div class="paragraph">
-<p>For example, a pod has the following resources limits:</p>
+<p>For example, a pod has the following resource limits and CPU request:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -2023,6 +2034,8 @@ spec:
       resources:
         limits:
           memory: "512Mi"
+          cpu: "2000m"
+        requests:
           cpu: "2000m"
 # ...</code></pre>
 </div>
@@ -2047,7 +2060,7 @@ spec:
         cpu: "1"
         memory: 512Mi
       requests:
-        cpu: 250m
+        cpu: 1000m
         memory: 256Mi
 # ...</code></pre>
 </div>
@@ -2063,9 +2076,13 @@ spec:
 <dd>
 <p>Specifies that the CPU limit has been overridden to <code>1</code> because the <code>limitCPUToMemoryPercent</code> parameter is set to <code>200</code> in the <code>ClusterResourceOverride</code> object. As such, 200% of the memory limit, 512Mi in CPU terms, is 1 CPU core.</p>
 </dd>
-<dt class="hdlist1"><code>spec.containers.resources.memory.cpu</code></dt>
+<dt class="hdlist1"><code>spec.containers.resources.requests.cpu</code></dt>
 <dd>
-<p>Specifies that the CPU request is now <code>250m</code> because the <code>cpuRequestToLimit</code> is set to <code>25</code> in the <code>ClusterResourceOverride</code> object. As such, 25% of the 1 CPU core is 250m.</p>
+<p>Specifies that the CPU request is <code>1000m</code> because the <code>cpuRequestToRequestPercent</code> parameter is <code>50</code> and the submitted CPU request is <code>2000m</code>. The webhook applies the <code>cpuRequestToRequestPercent</code> parameter after the <code>cpuRequestToLimitPercent</code> parameter. With the <code>cpuRequestToLimitPercent</code> parameter set to <code>25</code>, that parameter would set the request to <code>250m</code>, which is 25% of the overridden 1 CPU limit. The <code>cpuRequestToRequestPercent</code> parameter then sets the final request from the submitted <code>2000m</code>.</p>
+</dd>
+<dt class="hdlist1"><code>spec.containers.resources.requests.memory</code></dt>
+<dd>
+<p>Specifies that the memory request is <code>256Mi</code> because the <code>memoryRequestToLimitPercent</code> parameter is <code>50</code>. As such, 50% of the 512Mi memory limit is 256Mi.</p>
 </dd>
 </dl>
 </div>
@@ -2077,7 +2094,7 @@ spec:
 <p>You can use the Red&#160;Hat OpenShift Container Platform web console to install the Cluster Resource Override Operator to help you control overcommit in your cluster.</p>
 </div>
 <div class="paragraph">
-<p>By default, the installation process creates a Cluster Resource Override Operator pod on a worker node in the <code>clusterresourceoverride-operator</code> namespace. You can move this pod to another node, such as an infrastructure node, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".</p>
+<p>By default, the installation process creates a Cluster Resource Override Operator pod on a worker node in the <code>openshift-cluster-resource-override</code> namespace. You can move this pod to another node, such as an infrastructure node, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".</p>
 </div>
 <div class="ulist">
 <div class="title">Prerequisites</div>
@@ -2091,22 +2108,6 @@ spec:
 <div class="title">Procedure</div>
 <ol class="arabic">
 <li>
-<p>In the Red&#160;Hat OpenShift Container Platform web console, navigate to <strong>Home</strong> &#8594; <strong>Projects</strong></p>
-<div class="olist loweralpha">
-<ol class="loweralpha" type="a">
-<li>
-<p>Click <strong>Create Project</strong>.</p>
-</li>
-<li>
-<p>Specify <code>clusterresourceoverride-operator</code> as the name of the project.</p>
-</li>
-<li>
-<p>Click <strong>Create</strong>.</p>
-</li>
-</ol>
-</div>
-</li>
-<li>
 <p>Navigate to <strong>Ecosystem</strong> &#8594; <strong>Software Catalog</strong>.</p>
 <div class="olist loweralpha">
 <ol class="loweralpha" type="a">
@@ -2117,7 +2118,7 @@ spec:
 <p>On the <strong>Install Operator</strong> page, make sure <strong>A specific Namespace on the cluster</strong> is selected for <strong>Installation Mode</strong>.</p>
 </li>
 <li>
-<p>Make sure <strong>clusterresourceoverride-operator</strong> is selected for <strong>Installed Namespace</strong>.</p>
+<p>Select <strong>Operator recommended Namespace: openshift-cluster-resource-override</strong>.</p>
 </li>
 <li>
 <p>Select an <strong>Update Channel</strong> and <strong>Approval Strategy</strong>.</p>
@@ -2168,11 +2169,11 @@ spec:
 </dd>
 <dt class="hdlist1"><code>spec.podResourceOverride.spec.cpuRequestToLimitPercent</code></dt>
 <dd>
-<p>Specifies the percentage to override the container CPU limit, if used, between 1-100. The default is <code>25</code>. This parameter is optional.</p>
+<p>Specifies the percentage of the container CPU limit to use as the CPU request, if a CPU limit is set, between 1-100. The default is <code>25</code>. This parameter is optional.</p>
 </dd>
 <dt class="hdlist1"><code>spec.podResourceOverride.spec.limitCPUToMemoryPercent</code></dt>
 <dd>
-<p>Specifies the percentage to override the container memory limit, if used. Scaling 1 Gi of RAM at 100 percent is equal to 1 CPU core. This is processed before overriding the CPU request, if configured. The default is <code>200</code>. This parameter is optional.</p>
+<p>Specifies the percentage of the container memory limit to use as the CPU limit, if a memory limit is set. Scaling 1 Gi of RAM at 100 percent is equal to 1 CPU core. This is processed before overriding the CPU request, if configured. The default is <code>200</code>. This parameter is optional.</p>
 </dd>
 </dl>
 </div>
@@ -2256,7 +2257,7 @@ status:
 <p>You can use the OpenShift CLI to install the Cluster Resource Override Operator to help you control overcommit in your cluster.</p>
 </div>
 <div class="paragraph">
-<p>By default, the installation process creates a Cluster Resource Override Operator pod on a worker node in the <code>clusterresourceoverride-operator</code> namespace. You can move this pod to another node, such as an infrastructure node, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".</p>
+<p>By default, the installation process creates a Cluster Resource Override Operator pod on a worker node in the <code>openshift-cluster-resource-override</code> namespace. You can move this pod to another node, such as an infrastructure node, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".</p>
 </div>
 <div class="ulist">
 <div class="title">Prerequisites</div>
@@ -2280,7 +2281,7 @@ status:
 <pre class="highlight"><code class="language-yaml" data-lang="yaml">apiVersion: v1
 kind: Namespace
 metadata:
-  name: clusterresourceoverride-operator</code></pre>
+  name: openshift-cluster-resource-override</code></pre>
 </div>
 </div>
 </li>
@@ -2314,11 +2315,11 @@ metadata:
 <pre class="highlight"><code class="language-yaml" data-lang="yaml">apiVersion: operators.coreos.com/v1
 kind: OperatorGroup
 metadata:
-  name: clusterresourceoverride-operator
-  namespace: clusterresourceoverride-operator
+  name: openshift-cluster-resource-override
+  namespace: openshift-cluster-resource-override
 spec:
   targetNamespaces:
-    - clusterresourceoverride-operator</code></pre>
+    - openshift-cluster-resource-override</code></pre>
 </div>
 </div>
 </li>
@@ -2353,7 +2354,7 @@ spec:
 kind: Subscription
 metadata:
   name: clusterresourceoverride
-  namespace: clusterresourceoverride-operator
+  namespace: openshift-cluster-resource-override
 spec:
   channel: "stable"
   name: clusterresourceoverride
@@ -2382,14 +2383,14 @@ spec:
 </div>
 </li>
 <li>
-<p>Create a <code>ClusterResourceOverride</code> custom resource (CR) object in the <code>clusterresourceoverride-operator</code> namespace:</p>
+<p>Create a <code>ClusterResourceOverride</code> custom resource (CR) object in the <code>openshift-cluster-resource-override</code> namespace:</p>
 <div class="olist loweralpha">
 <ol class="loweralpha" type="a">
 <li>
-<p>Change to the <code>clusterresourceoverride-operator</code> namespace.</p>
+<p>Change to the <code>openshift-cluster-resource-override</code> namespace.</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc project clusterresourceoverride-operator</code></pre>
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc project openshift-cluster-resource-override</code></pre>
 </div>
 </div>
 </li>
@@ -2426,11 +2427,11 @@ spec:
 </dd>
 <dt class="hdlist1"><code>spec.podResourceOverride.spec.cpuRequestToLimitPercent</code></dt>
 <dd>
-<p>Specifies the percentage to override the container CPU limit, if used, between 1-100. The default is <code>25</code>. This parameter is optional.</p>
+<p>Specifies the percentage of the container CPU limit to use as the CPU request, if a CPU limit is set, between 1-100. The default is <code>25</code>. This parameter is optional.</p>
 </dd>
 <dt class="hdlist1"><code>spec.podResourceOverride.spec.limitCPUToMemoryPercent</code></dt>
 <dd>
-<p>Specifies the percentage to override the container memory limit, if used. Scaling 1 Gi of RAM at 100 percent is equal to 1 CPU core. This is processed before overriding the CPU request, if configured. The default is <code>200</code>. This parameter is optional.</p>
+<p>Specifies the percentage of the container memory limit to use as the CPU limit, if a memory limit is set. Scaling 1 Gi of RAM at 100 percent is equal to 1 CPU core. This is processed before overriding the CPU request, if configured. The default is <code>200</code>. This parameter is optional.</p>
 </dd>
 </dl>
 </div>
@@ -2460,7 +2461,7 @@ spec:
 <p>Verify the current state of the admission webhook by checking the status of the cluster custom resource.</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc get clusterresourceoverride cluster -n clusterresourceoverride-operator -o yaml</code></pre>
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc get clusterresourceoverride cluster -n openshift-cluster-resource-override -o yaml</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -2526,16 +2527,22 @@ status:
 <p>You can use the OpenShift CLI to configure the Cluster Resource Override Operator to help control overcommit in your cluster.</p>
 </div>
 <div class="paragraph">
-<p>The Cluster Resource Override Operator requires a <code>ClusterResourceOverride</code> custom resource (CR) and a label for each project where you want the Operator to control overcommit.</p>
+<p>The Cluster Resource Override Operator requires a <code>ClusterResourceOverride</code> custom resource (CR) and a label for each namespace where you want the Operator to control overcommit.</p>
 </div>
 <div class="paragraph">
-<p>By default, the installation process creates two Cluster Resource Override pods on the control plane nodes in the <code>clusterresourceoverride-operator</code> namespace. You can move these pods to other nodes, such as infrastructure nodes, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".</p>
+<p>If pods in that namespace need ratios that differ from the cluster-wide <code>ClusterResourceOverride</code> object, create a <code>ResourceOverride</code> object, which applies its own ratios to pods in the same namespace that have a matching pod selector. For more information, see "Namespace-level resource overrides".</p>
+</div>
+<div class="paragraph">
+<p>By default, the installation process creates three Cluster Resource Override pods on the control plane nodes in the <code>openshift-cluster-resource-override</code> namespace. You can move these pods to other nodes, such as infrastructure nodes, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".</p>
 </div>
 <div class="ulist">
 <div class="title">Prerequisites</div>
 <ul>
 <li>
-<p>The Cluster Resource Override Operator has no effect if limits have not been set on containers. You must specify default limits for a project using a <code>LimitRange</code> object or configure limits in <code>Pod</code> specs for the overrides to apply.</p>
+<p>To use the <code>memoryRequestToLimitPercent</code>, <code>cpuRequestToLimitPercent</code>, or <code>limitCPUToMemoryPercent</code> parameters, the containers must have a memory or CPU limit in the pod specification or from a <code>LimitRange</code> object.</p>
+</li>
+<li>
+<p>To use the <code>cpuRequestToRequestPercent</code> parameter, the containers must have a CPU request in the pod specification or from a <code>LimitRange</code> object.</p>
 </li>
 </ul>
 </div>
@@ -2556,6 +2563,7 @@ spec:
       memoryRequestToLimitPercent: 50
       cpuRequestToLimitPercent: 25
       limitCPUToMemoryPercent: 200
+      cpuRequestToRequestPercent: 50
 # ...</code></pre>
 </div>
 </div>
@@ -2568,15 +2576,19 @@ spec:
 <dl>
 <dt class="hdlist1"><code>spec.podResourceOverride.spec.memoryRequestToLimitPercent</code></dt>
 <dd>
-<p>Specifies the percentage to override the container memory limit, if used, between 1-100. The default is <code>50</code>. This parameter is optional.</p>
+<p>Specifies the percentage of the container memory limit to use as the memory request, if used, between 1-100. The default is <code>50</code>. This parameter is optional.</p>
 </dd>
 <dt class="hdlist1"><code>spec.podResourceOverride.spec.cpuRequestToLimitPercent</code></dt>
 <dd>
-<p>Specifies the percentage to override the container CPU limit, if used, between 1-100. The default is <code>25</code>. This parameter is optional.</p>
+<p>Specifies the percentage of the container CPU limit to use as the CPU request, if a CPU limit is set, between 1-100. The default is <code>25</code>. This parameter is optional.</p>
 </dd>
 <dt class="hdlist1"><code>spec.podResourceOverride.spec.limitCPUToMemoryPercent</code></dt>
 <dd>
-<p>Specifies the percentage to override the container memory limit, if used. Scaling 1Gi of RAM at 100 percent is equal to 1 CPU core. This is processed before overriding the CPU request, if configured. The default is <code>200</code>. This parameter is optional.</p>
+<p>Specifies the percentage of the container memory limit to use as the CPU limit, if a memory limit is set. Scaling 1Gi of RAM at 100 percent is equal to 1 CPU core. This is processed before overriding the CPU request, if configured. The default is <code>200</code>. This parameter is optional.</p>
+</dd>
+<dt class="hdlist1"><code>spec.podResourceOverride.spec.cpuRequestToRequestPercent</code></dt>
+<dd>
+<p>Specifies the percentage of the submitted container CPU request to use as the CPU request, between 1-100. For example, <code>50</code> changes a request of <code>2000m</code> to <code>1000m</code>. The webhook applies this parameter after the <code>cpuRequestToLimitPercent</code> parameter and replaces the CPU request that parameter set. This parameter is optional.</p>
 </dd>
 </dl>
 </div>
@@ -2584,7 +2596,7 @@ spec:
 </div>
 </li>
 <li>
-<p>Ensure the following label has been added to the Namespace object for each project where you want the Cluster Resource Override Operator to control overcommit:</p>
+<p>Ensure the following label has been added to the namespace object for each project where you want the Cluster Resource Override Operator to control overcommit:</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-yaml" data-lang="yaml">apiVersion: v1
@@ -2619,9 +2631,296 @@ metadata:
 </div>
 </div>
 <div class="sect4">
+<h5 id="nodes-cluster-resource-override-profiles_control-the-level-of-overcommitted-pods">Namespace-level resource overrides</h5>
+<div class="paragraph _abstract">
+<p>You can use a <code>ResourceOverride</code> custom resource (CR) to set CPU and memory override ratios for pods in a specific Red&#160;Hat OpenShift Container Platform namespace. Use a resource override when pods in that namespace need ratios that differ from the cluster-wide <code>ClusterResourceOverride</code> object.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img src="data:image/png;base64," alt="Note">
+</td>
+<td class="content">
+<div class="paragraph">
+<p>To use a resource override in a specific namespace, the namespace must be configured to use the cluster-wide the <code>ClusterResourceOverride</code> object. For more information about the label, see "Cluster-level overcommit using the Cluster Resource Override Operator". The</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>You can create one or more resource override objects in a namespace. Each resource override object has a specific pod selector. For new pods in the namespace with a matching label, the webhook applies the ratios in the <code>ResourceOverride</code> object. New pods that do not match the <code>ResourceOverride</code> pod selector receive the ratios in the <code>ClusterResourceOverride</code> object. If you omit the pod selector or leave the parameter value empty, the webhook applies the <code>ResourceOverride</code> ratios to every new pod in the namespace. Pods that existed before the override objects were applied do not change in response to the overrides.</p>
+</div>
+<div class="paragraph">
+<p>If more than one <code>ResourceOverride</code> object in the namespace matches a pod, the webhook applies the object whose <code>metadata.name</code> parameter comes first in alphabetical order. Any other matching objects are not used. The webhook records an <code>OverrideConflict</code> warning event on each matching object that it does not apply.</p>
+</div>
+<div class="paragraph">
+<p>Users with the <code>admin</code> or <code>edit</code> role on the namespace can create, update, and delete <code>ResourceOverride</code> objects. Users with the <code>view</code> role can read them.</p>
+</div>
+<div class="paragraph">
+<p>For steps to create an resource override object, see "Create a project-level resource override".</p>
+</div>
+<div class="sect5">
+<h6 id="nodes-cluster-resource-override-profiles-creating_control-the-level-of-overcommitted-pods">Create a namespace-level resource override</h6>
+<div class="paragraph _abstract">
+<p>You can create a namespace-scoped <code>ResourceOverride</code> custom resource (CR) if selected pods in a namespace need ratios that differ from the cluster-wide <code>ClusterResourceOverride</code> object.</p>
+</div>
+<div class="paragraph">
+<p>Any new pods created in that namespace that have a matching pod selector receive the ratios specified in the resource override object, rather than the cluster-wide ratios. The namespace must have the <code>ClusterResourceOverride</code> label assigned to it.</p>
+</div>
+<div class="paragraph">
+<p>New pods in the namespace that do not match the pod selector receive the cluster-wide ratios. Pods that existed before adding the cluster-wide ratios do not change.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>The Cluster Resource Override Operator is installed.</p>
+</li>
+<li>
+<p>A <code>ClusterResourceOverride</code> CR named <code>cluster</code> exists.</p>
+</li>
+<li>
+<p>You have the <code>admin</code> or <code>edit</code> role on the project.</p>
+</li>
+<li>
+<p>To use the <code>memoryRequestToLimitPercent</code>, <code>cpuRequestToLimitPercent</code>, or <code>limitCPUToMemoryPercent</code> parameters, the containers must have a memory or CPU limit in the pod specification or from a <code>LimitRange</code> object.</p>
+</li>
+<li>
+<p>To use the <code>cpuRequestToRequestPercent</code> parameter, the containers must have a CPU request in the pod specification or from a <code>LimitRange</code> object.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Add the Cluster Resource Override opt-in label to the project by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc label namespace &lt;namespace_name&gt; clusterresourceoverrides.admission.autoscaling.openshift.io/enabled=true</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace <code>&lt;namespace_name&gt;</code> with the name of the project to apply the label.</p>
+</div>
+<div class="listingblock">
+<div class="title">Example command</div>
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc label namespace my-namespace clusterresourceoverrides.admission.autoscaling.openshift.io/enabled=true</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If the project already has the label, the command reports that the namespace was not labeled. You can continue to the next step.</p>
+</div>
+</li>
+<li>
+<p>In that same project, create a <code>ResourceOverride</code> object by using the following steps:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Create a YAML file similar to the following example:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-yaml" data-lang="yaml">apiVersion: autoscaling.openshift.io/v1
+kind: ResourceOverride
+metadata:
+  name: stateless
+  namespace: my-namespace
+spec:
+  podResourceOverride:
+    memoryRequestToLimitPercent: 25
+    cpuRequestToLimitPercent: 10
+    limitCPUToMemoryPercent: 150
+    cpuRequestToRequestPercent: 50
+  podSelector:
+    matchLabels:
+      tier: stateless</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>apiVersion</code></dt>
+<dd>
+<p>Specifies <code>autoscaling.openshift.io/v1</code>.</p>
+</dd>
+<dt class="hdlist1"><code>metadata.name</code></dt>
+<dd>
+<p>Specifies the name of the object. The name must be unique in the namespace.</p>
+</dd>
+<dt class="hdlist1"><code>metadata.namespace</code></dt>
+<dd>
+<p>Specifies the namespace for this object. A <code>ResourceOverride</code> object belongs to one namespace. A namespace can have more than one <code>ResourceOverride</code> object.</p>
+</dd>
+<dt class="hdlist1"><code>spec.podResourceOverride.memoryRequestToLimitPercent</code></dt>
+<dd>
+<p>If a container memory limit has been specified or defaulted, the memory request is overridden to this percentage of the limit, from 1 to 100. This parameter is optional.</p>
+</dd>
+<dt class="hdlist1"><code>spec.podResourceOverride.cpuRequestToLimitPercent</code></dt>
+<dd>
+<p>If a container CPU limit has been specified or defaulted, the CPU request is overridden to this percentage of the limit, from 1 to 100. This parameter is optional.</p>
+</dd>
+<dt class="hdlist1"><code>spec.podResourceOverride.limitCPUToMemoryPercent</code></dt>
+<dd>
+<p>If a container memory limit has been specified or defaulted, the CPU limit is overridden to a percentage of the memory limit. Scaling 1Gi of RAM at 100 percent is equal to 1 CPU core. The webhook processes this parameter before it overrides the CPU request. This parameter is optional.</p>
+</dd>
+<dt class="hdlist1"><code>spec.podResourceOverride.cpuRequestToRequestPercent</code></dt>
+<dd>
+<p>Specifies the percentage of the submitted container CPU request to use as the CPU request, from 1 to 100. For example, <code>50</code> changes a request of <code>2000m</code> to <code>1000m</code>. The webhook applies this parameter after the <code>cpuRequestToLimitPercent</code> parameter and replaces the CPU request that parameter set. This parameter is optional.</p>
+</dd>
+<dt class="hdlist1"><code>spec.podSelector</code></dt>
+<dd>
+<p>Optional label selector for pods in the same namespace. If you omit the <code>podSelector</code> parameter, or leave the <code>matchLabels</code> or <code>matchExpressions</code> values empty, the object matches every pod in the namespace. If the selector is not a valid label selector, the webhook ignores the object.</p>
+</dd>
+<dt class="hdlist1"><code>spec.podSelector.matchLabels</code></dt>
+<dd>
+<p>A map of labels. A pod must include every label in the map to match. You can use a <code>matchLabels</code> or <code>matchExpressions</code> parameter.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Create the <code>ResourceOverride</code> object by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc create -f &lt;file_name&gt;.yaml</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example</div>
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc create -f ro-cr.yaml</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>In that same namespace, set a matching label on your workload object, such as a deployment, so every new pod gets the label by running a command similar to the following:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc patch deployment &lt;name&gt; -n &lt;namespace_name&gt; --type=merge -p '{"spec":{"template":{"metadata":{"labels":{"&lt;key&gt;":"&lt;value&gt;"}}}}}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace <code>&lt;name&gt;</code> with the workload name, <code>&lt;namespace_name&gt;</code> with the namespace where the workload is deployed, and <code>&lt;key&gt;/&lt;value&gt;</code> with the pod selector.</p>
+</div>
+<div class="listingblock">
+<div class="title">Example command</div>
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc patch deployment my-deployment -n my-namespace --type=merge -p '{"spec":{"template":{"metadata":{"labels":{"tier":"stateless"}}}}}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Any new workload pods with a label that matches the resource override label receive the ratios in the resource override object.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Verification</div>
+<ul>
+<li>
+<p>Confirm that the <code>ResourceOverride</code> object exists by running a command similar to the following:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc get resourceoverride &lt;name&gt; -n &lt;namespace_name&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace <code>&lt;name&gt;</code> with the name of the resource override object and <code>&lt;namespace_name&gt;</code> with the name of namespace where the object should be applied.</p>
+</div>
+<div class="listingblock">
+<div class="title">Example command</div>
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc get resourceoverride stateless -n my-namespace</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Check that the resource override ratios are applied to a new pod in the namespace:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>In the workload, check the original container CPU request and memory limit by running a command similar to the following:</p>
+<div class="listingblock">
+<div class="title">Example command</div>
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc get deployment &lt;workload_name&gt; -n &lt;namespace_name&gt; -o jsonpath='{.spec.template.spec.containers[*].resources}{"\n"}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace <code>&lt;workload_name&gt;</code> with the name of your workload and <code>&lt;namespace_name&gt;</code> with the name of namespace where the deployment is deployed.</p>
+</div>
+<div class="listingblock">
+<div class="title">Example output</div>
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">{"limits":{"cpu":"500m","memory":"128Mi"},"requests":{"cpu":"100m"}}</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Check the CPU request and memory limit values from new pods in that workload that have the appropriate pod selector, created after the resource override object was created, by running a command similar to the following:</p>
+<div class="listingblock">
+<div class="title">Example command</div>
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc get pods -n &lt;namespace_name&gt; -l &lt;key&gt;=&lt;value&gt; -o custom-columns=NAME:.metadata.name,REQUESTS:.spec.containers[*].resources.requests,LIMITS:.spec.containers[*].resources.limits</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example pod output</div>
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">NAME                               REQUESTS                   LIMITS
+my-deployment-2-6857c84855-25xxk   map[cpu:50m memory:32Mi]   map[cpu:187m memory:128Mi]
+my-deployment-2-6857c84855-97qqp   map[cpu:50m memory:32Mi]   map[cpu:187m memory:128Mi]
+my-deployment-749f9646fc-xjgnq     map[cpu:50m memory:64Mi]   map[cpu:250m memory:128Mi]</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For the <code>my-deployment-2-*</code> pods, the deployment submits a CPU request of <code>100m</code>, a CPU limit of <code>500m</code>, and a memory limit of <code>128Mi</code>. The <code>cpuRequestToRequestPercent: 50</code> parameter sets the CPU request to <code>50m</code>. The <code>memoryRequestToLimitPercent: 25</code> parameter sets the memory request to <code>32Mi</code>. The <code>limitCPUToMemoryPercent: 150</code> parameter sets the CPU limit to <code>187m</code> from that memory limit.</p>
+</div>
+<div class="paragraph">
+<p>The <code>cpuRequestToLimitPercent: 10</code> parameter is applied first and would set the CPU request to <code>18m</code>. The <code>cpuRequestToRequestPercent</code> parameter is applied after the other override parameters and replaces that request with <code>50m</code>.</p>
+</div>
+<div class="paragraph">
+<p>The <code>my-deployment-749f9646fc-xjgnq</code> pod has the same submitted CPU request of <code>100m</code> and memory limit of <code>128Mi</code>, but it does not match the <code>ResourceOverride</code> selector. The webhook applies the <code>ClusterResourceOverride</code> object named <code>cluster</code>. With the ratios in the cluster object example in this section, the <code>memoryRequestToLimitPercent: 50</code> and <code>limitCPUToMemoryPercent: 200</code> parameters set the memory request to <code>64Mi</code> and the CPU limit to <code>250m</code>. The <code>cpuRequestToLimitPercent: 25</code> parameter would set the CPU request to <code>62m</code>, and the <code>cpuRequestToRequestPercent: 50</code> parameter then sets it to <code>50m</code>.</p>
+</div>
+<div class="paragraph">
+<p>If the <code>cpuRequestToRequestPercent</code> parameter is set in the resource override, the <code>clusterresourceoverrides.admission.autoscaling.openshift.io/original-cpu-request-&lt;container_name&gt;</code> annotation is added to the pod. The annotation records the submitted CPU request, which is <code>100m</code> in this example:</p>
+</div>
+<div class="listingblock">
+<div class="title">Example pod spec</div>
+<div class="content">
+<pre class="highlight"><code class="language-yaml" data-lang="yaml">apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    clusterresourceoverrides.admission.autoscaling.openshift.io/original-cpu-request-hello-openshift: 100m
+  generateName: my-deployment-2-6857c84855-
+# ...</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect4">
 <h5 id="nodes-cluster-resource-override-move-infra_nodes-cluster-overcommit">Move the Cluster Resource Override Operator pods</h5>
 <div class="paragraph _abstract">
-<p>By default, the Cluster Resource Override Operator installation process creates an Operator pod and two Cluster Resource Override pods on nodes in the <code>clusterresourceoverride-operator</code> namespace. You can move these pods to other nodes, such as infrastructure nodes, as needed.</p>
+<p>By default, the Cluster Resource Override Operator installation process creates an Operator pod and two Cluster Resource Override pods on nodes in the <code>openshift-cluster-resource-override</code> namespace. You can move these pods to other nodes, such as infrastructure nodes, as needed.</p>
 </div>
 <div class="paragraph">
 <p>You can create and use infrastructure nodes to host only infrastructure components, such as the default router, the integrated container image registry, and the components for cluster metrics and monitoring. These infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information about infrastructure nodes, see "Creating infrastructure machine sets".</p>
@@ -2665,7 +2964,7 @@ ip-10-0-67-453.us-west-2.compute.internal   Ready    infra                  55m 
 <p>Edit the CR:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc edit -n clusterresourceoverride-operator subscriptions.operators.coreos.com clusterresourceoverride</code></pre>
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc edit -n openshift-cluster-resource-override subscriptions.operators.coreos.com clusterresourceoverride</code></pre>
 </div>
 </div>
 </li>
@@ -2677,7 +2976,7 @@ ip-10-0-67-453.us-west-2.compute.internal   Ready    infra                  55m 
 kind: Subscription
 metadata:
   name: clusterresourceoverride
-  namespace: clusterresourceoverride-operator
+  namespace: openshift-cluster-resource-override
 # ...
 spec:
   config:
@@ -2715,7 +3014,7 @@ spec:
 kind: Subscription
 metadata:
   name: clusterresourceoverride
-  namespace: clusterresourceoverride-operator
+  namespace: openshift-cluster-resource-override
 # ...
 spec:
   config:
@@ -2751,7 +3050,7 @@ spec:
 <p>Edit the CR:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc edit ClusterResourceOverride cluster -n clusterresourceoverride-operator</code></pre>
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc edit ClusterResourceOverride cluster -n openshift-cluster-resource-override</code></pre>
 </div>
 </div>
 </li>
@@ -2854,7 +3153,7 @@ spec:
 <p>You can verify that the pods have moved by using the following command:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc get pods -n clusterresourceoverride-operator -o wide</code></pre>
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc get pods -n openshift-cluster-resource-override -o wide</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -2909,7 +3208,7 @@ clusterresourceoverride-operator-6b8b8b656b-lvr62   1/1     Running   0         
 <p>A pod is designated as one of three QoS classes with decreasing order of priority:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 1091. Quality of Service classes</caption>
+<caption class="title">Table 1094. Quality of Service classes</caption>
 <colgroup>
 <col style="width: 14.2857%;">
 <col style="width: 14.2857%;">
@@ -3282,7 +3581,7 @@ metadata:
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-05 21:35:17 +0000
+Last updated 2026-11-30 21:06:44 +0000
 </div>
 </div>
 <style>

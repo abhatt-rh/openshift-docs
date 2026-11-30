@@ -2058,7 +2058,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 1164. Flags for the <code>oc oadp must-gather</code> command</caption>
+<caption class="title">Table 1169. Flags for the <code>oc oadp must-gather</code> command</caption>
 <colgroup>
 <col style="width: 25%;">
 <col style="width: 75%;">
@@ -2370,6 +2370,22 @@ openshift-must-gather-5drcj    must-gather-s8sdh    2/2     Running     0       
 </div>
 </li>
 <li>
+<p>To compress every uncompressed diagnostic log file that is larger than 10 MB, set the <code>REDUCE_LOGS</code> environment variable by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc adm must-gather -- REDUCE_LOGS=compress_logs /usr/bin/gather</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>To compress service logs, set the <code>REDUCE_LOGS</code> environment variable by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc adm must-gather -- REDUCE_LOGS=compress_service_logs /usr/bin/gather</code></pre>
+</div>
+</div>
+</li>
+<li>
 <p>To exclude logs entirely and significantly reduce the size of the <code>must-gather</code> archive, add a double dash (<code>--</code>) after <code>oc adm must-gather</code> command and add the <code>--no-logs</code> argument:</p>
 <div class="listingblock">
 <div class="content">
@@ -2386,7 +2402,7 @@ openshift-must-gather-5drcj    must-gather-s8sdh    2/2     Running     0       
 <p>The flags listed in the following table are available to use with the <code>oc adm must-gather</code> command.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 1165. Red&#160;Hat OpenShift Container Platform flags for <code>oc adm must-gather</code></caption>
+<caption class="title">Table 1170. Red&#160;Hat OpenShift Container Platform flags for <code>oc adm must-gather</code></caption>
 <colgroup>
 <col style="width: 20%;">
 <col style="width: 20%;">
@@ -2474,7 +2490,7 @@ openshift-must-gather-5drcj    must-gather-s8sdh    2/2     Running     0       
 <p>You can gather debugging information about specific features by using the <code>oc adm must-gather</code> CLI command with the <code>--image</code> or <code>--image-stream</code> argument. The <code>must-gather</code> tool supports multiple images, so you can gather data about more than one feature by running a single command.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 1166. Supported must-gather images</caption>
+<caption class="title">Table 1171. Supported must-gather images</caption>
 <colgroup>
 <col style="width: 50%;">
 <col style="width: 50%;">
@@ -2928,7 +2944,7 @@ Logging Operator in your cluster. For OpenShift Logging, run the following comma
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-05 21:35:17 +0000
+Last updated 2026-11-30 21:06:44 +0000
 </div>
 </div>
 <style>

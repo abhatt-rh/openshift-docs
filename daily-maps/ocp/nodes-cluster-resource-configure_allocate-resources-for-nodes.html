@@ -1881,16 +1881,22 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p>You can use the OpenShift CLI to configure the Cluster Resource Override Operator to help control overcommit in your cluster.</p>
 </div>
 <div class="paragraph">
-<p>The Cluster Resource Override Operator requires a <code>ClusterResourceOverride</code> custom resource (CR) and a label for each project where you want the Operator to control overcommit.</p>
+<p>The Cluster Resource Override Operator requires a <code>ClusterResourceOverride</code> custom resource (CR) and a label for each namespace where you want the Operator to control overcommit.</p>
 </div>
 <div class="paragraph">
-<p>By default, the installation process creates two Cluster Resource Override pods on the control plane nodes in the <code>clusterresourceoverride-operator</code> namespace. You can move these pods to other nodes, such as infrastructure nodes, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".</p>
+<p>If pods in that namespace need ratios that differ from the cluster-wide <code>ClusterResourceOverride</code> object, create a <code>ResourceOverride</code> object, which applies its own ratios to pods in the same namespace that have a matching pod selector. For more information, see "Namespace-level resource overrides".</p>
+</div>
+<div class="paragraph">
+<p>By default, the installation process creates three Cluster Resource Override pods on the control plane nodes in the <code>openshift-cluster-resource-override</code> namespace. You can move these pods to other nodes, such as infrastructure nodes, as needed. Infrastructure nodes are not counted toward the total number of subscriptions that are required to run the environment. For more information, see "Moving the Cluster Resource Override Operator pods".</p>
 </div>
 <div class="ulist">
 <div class="title">Prerequisites</div>
 <ul>
 <li>
-<p>The Cluster Resource Override Operator has no effect if limits have not been set on containers. You must specify default limits for a project using a <code>LimitRange</code> object or configure limits in <code>Pod</code> specs for the overrides to apply.</p>
+<p>To use the <code>memoryRequestToLimitPercent</code>, <code>cpuRequestToLimitPercent</code>, or <code>limitCPUToMemoryPercent</code> parameters, the containers must have a memory or CPU limit in the pod specification or from a <code>LimitRange</code> object.</p>
+</li>
+<li>
+<p>To use the <code>cpuRequestToRequestPercent</code> parameter, the containers must have a CPU request in the pod specification or from a <code>LimitRange</code> object.</p>
 </li>
 </ul>
 </div>
@@ -1911,6 +1917,7 @@ spec:
       memoryRequestToLimitPercent: 50
       cpuRequestToLimitPercent: 25
       limitCPUToMemoryPercent: 200
+      cpuRequestToRequestPercent: 50
 # ...</code></pre>
 </div>
 </div>
@@ -1923,15 +1930,19 @@ spec:
 <dl>
 <dt class="hdlist1"><code>spec.podResourceOverride.spec.memoryRequestToLimitPercent</code></dt>
 <dd>
-<p>Specifies the percentage to override the container memory limit, if used, between 1-100. The default is <code>50</code>. This parameter is optional.</p>
+<p>Specifies the percentage of the container memory limit to use as the memory request, if used, between 1-100. The default is <code>50</code>. This parameter is optional.</p>
 </dd>
 <dt class="hdlist1"><code>spec.podResourceOverride.spec.cpuRequestToLimitPercent</code></dt>
 <dd>
-<p>Specifies the percentage to override the container CPU limit, if used, between 1-100. The default is <code>25</code>. This parameter is optional.</p>
+<p>Specifies the percentage of the container CPU limit to use as the CPU request, if a CPU limit is set, between 1-100. The default is <code>25</code>. This parameter is optional.</p>
 </dd>
 <dt class="hdlist1"><code>spec.podResourceOverride.spec.limitCPUToMemoryPercent</code></dt>
 <dd>
-<p>Specifies the percentage to override the container memory limit, if used. Scaling 1Gi of RAM at 100 percent is equal to 1 CPU core. This is processed before overriding the CPU request, if configured. The default is <code>200</code>. This parameter is optional.</p>
+<p>Specifies the percentage of the container memory limit to use as the CPU limit, if a memory limit is set. Scaling 1Gi of RAM at 100 percent is equal to 1 CPU core. This is processed before overriding the CPU request, if configured. The default is <code>200</code>. This parameter is optional.</p>
+</dd>
+<dt class="hdlist1"><code>spec.podResourceOverride.spec.cpuRequestToRequestPercent</code></dt>
+<dd>
+<p>Specifies the percentage of the submitted container CPU request to use as the CPU request, between 1-100. For example, <code>50</code> changes a request of <code>2000m</code> to <code>1000m</code>. The webhook applies this parameter after the <code>cpuRequestToLimitPercent</code> parameter and replaces the CPU request that parameter set. This parameter is optional.</p>
 </dd>
 </dl>
 </div>
@@ -1939,7 +1950,7 @@ spec:
 </div>
 </li>
 <li>
-<p>Ensure the following label has been added to the Namespace object for each project where you want the Cluster Resource Override Operator to control overcommit:</p>
+<p>Ensure the following label has been added to the namespace object for each project where you want the Cluster Resource Override Operator to control overcommit:</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-yaml" data-lang="yaml">apiVersion: v1
@@ -2057,7 +2068,7 @@ metadata:
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-05 21:35:17 +0000
+Last updated 2026-11-30 21:06:44 +0000
 </div>
 </div>
 <style>

@@ -2020,7 +2020,10 @@ spec:
 <div class="sect3">
 <h4 id="collecting-kube-node-logs-windows_investigate-an-active-cluster-issue-inspect-targeted-component-logs">Collect Kubernetes node logs for Windows containers</h4>
 <div class="paragraph _abstract">
-<p>Windows container logging works differently from Linux container logging; the Kubernetes node logs for Windows workloads are streamed to the <code>C:\var\logs</code> directory by default. Therefore, you must gather the Windows node logs from that directory.</p>
+<p>Windows container logging works differently than Linux container logging. The Kubernetes node logs for Windows workloads are streamed to the <code>C:\var\log</code> directory by default. Therefore, you must gather the Windows node logs from that directory.</p>
+</div>
+<div class="paragraph">
+<p>The <code>windows-exporter</code> process collects metrics from Windows  process runs without a <code>kube-log-runner</code> wrapper and writes its log file directly to <code>C:\var\log\windows_exporter\windows_exporter.log</code>.</p>
 </div>
 <div class="ulist">
 <div class="title">Prerequisites</div>
@@ -2029,35 +2032,48 @@ spec:
 <p>You installed the Windows Machine Config Operator (WMCO) using Operator Lifecycle Manager (OLM).</p>
 </li>
 <li>
-<p>You have created a Windows compute machine set.</p>
+<p>You have a Windows node configured by the WMCO in your cluster.</p>
 </li>
 </ul>
 </div>
-<div class="olist arabic">
+<div class="ulist">
 <div class="title">Procedure</div>
-<ol class="arabic">
+<ul>
 <li>
-<p>To view the logs under all directories in <code>C:\var\logs</code>, run the following command:</p>
+<p>List the available directories in C:\var\log on Windows nodes by running the following command:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc adm node-logs -l kubernetes.io/os=windows --path= \
-    /ip-10-0-138-252.us-east-2.compute.internal containers \
-    /ip-10-0-138-252.us-east-2.compute.internal hybrid-overlay \
-    /ip-10-0-138-252.us-east-2.compute.internal kube-proxy \
-    /ip-10-0-138-252.us-east-2.compute.internal kubelet \
-    /ip-10-0-138-252.us-east-2.compute.internal pods</code></pre>
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc adm node-logs -l kubernetes.io/os=windows --path=/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To list files in a directory, set <code>--path</code> to that directory. To display a log file, set <code>--path</code> to the file path relative to the <code>C:\var\log</code> directory.</p>
+</div>
+<div class="listingblock">
+<div class="title">Example output</div>
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">windows-worker-1.example.com containers/
+windows-worker-1.example.com hybrid-overlay/
+windows-worker-1.example.com kube-proxy/
+windows-worker-1.example.com kubelet/
+windows-worker-1.example.com pods/
+windows-worker-1.example.com wicd/
+windows-worker-1.example.com windows_exporter/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You can now list files in the directories by using the same command and view the individual log files.</p>
+</div>
+<div class="paragraph">
+<p>For example, to view the Windows exporter logs, run the following command:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc adm node-logs -l kubernetes.io/os=windows --path=/windows_exporter/windows_exporter.log</code></pre>
 </div>
 </div>
 </li>
-<li>
-<p>You can now list files in the directories using the same command and view the individual log files. For example, to view the kubelet logs, run the following command:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-terminal" data-lang="terminal">$ oc adm node-logs -l kubernetes.io/os=windows --path=/kubelet/kubelet.log</code></pre>
-</div>
-</div>
-</li>
-</ol>
+</ul>
 </div>
 </div>
 <div class="sect3">
@@ -2205,7 +2221,7 @@ velero-7b6c7fb8d7-ppc8m                                     1/1     Running     
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-05 21:35:17 +0000
+Last updated 2026-11-30 21:06:44 +0000
 </div>
 </div>
 <style>

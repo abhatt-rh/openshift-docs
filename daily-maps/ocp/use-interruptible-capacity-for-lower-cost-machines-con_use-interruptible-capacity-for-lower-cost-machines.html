@@ -1958,6 +1958,20 @@ To launch a Spot Instance on AWS, you add <code>spotMarketOptions</code> to your
 <div class="paragraph">
 <p>Azure can terminate a Spot VM at any time. Azure gives a 30-second warning to the user when an interruption occurs. Red&#160;Hat OpenShift Container Platform begins to remove the workloads from the affected instances when Azure issues the termination warning.</p>
 </div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img src="data:image/png;base64," alt="Note">
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If you have opted in to Azure Spot Plus, the Spot Plus VMs use an additional <code>rebalance</code> event type that provides up to 15 minutes of warning before a Spot VM is terminated.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
 <div class="paragraph">
 <p>Interruptions can occur when using Spot VMs for the following reasons:</p>
 </div>
@@ -2307,7 +2321,7 @@ To satisfy the compute machine set <code>replicas</code> quantity, the compute m
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-05 21:35:17 +0000
+Last updated 2026-11-30 21:06:44 +0000
 </div>
 </div>
 <style>

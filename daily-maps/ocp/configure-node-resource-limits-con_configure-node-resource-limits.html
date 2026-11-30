@@ -2449,7 +2449,17 @@ the cluster.</p>
 </td>
 <td class="content">
 <div class="paragraph">
-<p>If you updated your cluster from a version earlier than 4.21, automatic allocation of system resources is disabled by default. To enable the feature, delete the <code>50-worker-auto-sizing-disabled</code> machine config.</p>
+<p>If you updated your cluster from a version earlier than 4.21, automatic allocation of system resources is disabled by default.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>To enable the feature for worker nodes, delete the <code>50-worker-auto-sizing-disabled</code> machine config.</p>
+</li>
+<li>
+<p>To enable the feature for control plane nodes, create a <code>KubeletConfig</code> custom resource (CR) to set the <code>spec.autoSizingReserved</code> parameter to <code>true</code>. Enabling the feature for control plane nodes might cause resource starvation on those nodes. For information on using <code>KubeletConfig</code> CRs, see "Configuring MCO-related custom resources".</p>
+</li>
+</ul>
 </div>
 </td>
 </tr>
@@ -2599,7 +2609,7 @@ SYSTEM_RESERVED_ES=50Mi</code></pre>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-05 21:35:17 +0000
+Last updated 2026-11-30 21:06:44 +0000
 </div>
 </div>
 <style>

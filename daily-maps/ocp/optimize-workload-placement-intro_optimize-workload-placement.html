@@ -4003,7 +4003,7 @@ small-pod
 <p>A pod is designated as one of three QoS classes with decreasing order of priority:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 1088. Quality of Service classes</caption>
+<caption class="title">Table 1091. Quality of Service classes</caption>
 <colgroup>
 <col style="width: 14.2857%;">
 <col style="width: 14.2857%;">
@@ -4186,6 +4186,7 @@ spec:
       memoryRequestToLimitPercent: 50
       cpuRequestToLimitPercent: 25
       limitCPUToMemoryPercent: 200
+      cpuRequestToRequestPercent: 50
 # ...</code></pre>
 </div>
 </div>
@@ -4212,6 +4213,10 @@ spec:
 <dd>
 <p>If a container memory limit has been specified or defaulted, the CPU limit is overridden to a percentage of the memory limit, if specified. Scaling 1Gi of RAM at 100 percent is equal to 1 CPU core. This is processed before overriding the CPU request (if configured). The default is 200.</p>
 </dd>
+<dt class="hdlist1"><code>spec.podResourceOverride.spec.cpuRequestToRequestPercent</code></dt>
+<dd>
+<p>If a container CPU request has been specified or defaulted, the CPU request is overridden to this percentage of that submitted request, from 1 to 100. The webhook applies this parameter after the other override parameters. The percentage comes from the CPU request in the submitted pod, before those parameters change it. You can use this parameter when the container has no CPU limit. This parameter is optional.</p>
+</dd>
 </dl>
 </div>
 </div>
@@ -4224,11 +4229,14 @@ spec:
 </td>
 <td class="content">
 <div class="paragraph">
-<p>The Cluster Resource Override Operator overrides have no effect if limits have not been set on containers. Create a <code>LimitRange</code> object with default limits per individual project or configure limits in <code>Pod</code> specs for the overrides to apply.</p>
+<p>The <code>memoryRequestToLimitPercent</code>, <code>cpuRequestToLimitPercent</code>, and <code>limitCPUToMemoryPercent</code> parameters have no effect unless the container has a limit, or a <code>LimitRange</code> object defaults one. The <code>cpuRequestToRequestPercent</code> parameter applies when the container has a CPU request, or a <code>LimitRange</code> object defaults one. That parameter does not require a CPU limit.</p>
 </div>
 </td>
 </tr>
 </table>
+</div>
+<div class="paragraph">
+<p>Set limits and requests in the pod spec or in a <code>LimitRange</code> object for each namespace for these overrides to apply.</p>
 </div>
 <div class="paragraph">
 <p>When configured, you can enable overrides on a per-project basis by applying the following label to the <code>Namespace</code> object for each project where you want the overrides to apply. For example, you can configure override so that infrastructure components are not subject to the overrides.</p>
@@ -4248,10 +4256,13 @@ metadata:
 </div>
 </div>
 <div class="paragraph">
+<p>A pod in a namespace with this label uses the ratios from the <code>ClusterResourceOverride</code> object unless a <code>ResourceOverride</code> object in that namespace matches the pod. If a pod in a project with this label matches a <code>ResourceOverride</code> object in that namespace, the webhook applies the ratios in the <code>ResourceOverride</code> object. For more information, see "Namespace-level resource overrides" in this section.</p>
+</div>
+<div class="paragraph">
 <p>The Operator watches for the <code>ClusterResourceOverride</code> CR and ensures that the <code>ClusterResourceOverride</code> admission webhook is installed into the same namespace as the operator.</p>
 </div>
 <div class="paragraph">
-<p>For example, a pod has the following resources limits:</p>
+<p>For example, a pod has the following resource limits and CPU request:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -4268,6 +4279,8 @@ spec:
       resources:
         limits:
           memory: "512Mi"
+          cpu: "2000m"
+        requests:
           cpu: "2000m"
 # ...</code></pre>
 </div>
@@ -4292,7 +4305,7 @@ spec:
         cpu: "1"
         memory: 512Mi
       requests:
-        cpu: 250m
+        cpu: 1000m
         memory: 256Mi
 # ...</code></pre>
 </div>
@@ -4308,9 +4321,13 @@ spec:
 <dd>
 <p>Specifies that the CPU limit has been overridden to <code>1</code> because the <code>limitCPUToMemoryPercent</code> parameter is set to <code>200</code> in the <code>ClusterResourceOverride</code> object. As such, 200% of the memory limit, 512Mi in CPU terms, is 1 CPU core.</p>
 </dd>
-<dt class="hdlist1"><code>spec.containers.resources.memory.cpu</code></dt>
+<dt class="hdlist1"><code>spec.containers.resources.requests.cpu</code></dt>
 <dd>
-<p>Specifies that the CPU request is now <code>250m</code> because the <code>cpuRequestToLimit</code> is set to <code>25</code> in the <code>ClusterResourceOverride</code> object. As such, 25% of the 1 CPU core is 250m.</p>
+<p>Specifies that the CPU request is <code>1000m</code> because the <code>cpuRequestToRequestPercent</code> parameter is <code>50</code> and the submitted CPU request is <code>2000m</code>. The webhook applies the <code>cpuRequestToRequestPercent</code> parameter after the <code>cpuRequestToLimitPercent</code> parameter. With the <code>cpuRequestToLimitPercent</code> parameter set to <code>25</code>, that parameter would set the request to <code>250m</code>, which is 25% of the overridden 1 CPU limit. The <code>cpuRequestToRequestPercent</code> parameter then sets the final request from the submitted <code>2000m</code>.</p>
+</dd>
+<dt class="hdlist1"><code>spec.containers.resources.requests.memory</code></dt>
+<dd>
+<p>Specifies that the memory request is <code>256Mi</code> because the <code>memoryRequestToLimitPercent</code> parameter is <code>50</code>. As such, 50% of the 512Mi memory limit is 256Mi.</p>
 </dd>
 </dl>
 </div>
@@ -6906,7 +6923,7 @@ spec:
 <p>Taints and tolerations consist of a key, value, and effect.</p>
 </div>
 <table id="taint-components-table_nodes-scheduler-taints-tolerations" class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 1089. Taint and toleration components</caption>
+<caption class="title">Table 1092. Taint and toleration components</caption>
 <colgroup>
 <col style="width: 27.2727%;">
 <col style="width: 72.7273%;">
@@ -9679,7 +9696,7 @@ Events:
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-05 21:35:17 +0000
+Last updated 2026-11-30 21:06:44 +0000
 </div>
 </div>
 <style>
